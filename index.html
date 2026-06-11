@@ -74,8 +74,7 @@
     crossorigin="anonymous"></script>
   <!-- Lucide icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <!-- Tweaks panel -->
-  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
 </head>
 <body style="background-color: rgb(255, 255, 255)">
   <div id="root"></div>
@@ -109,7 +108,7 @@
     const ACCENT_OPTIONS = ["#30C878", "#1FA463", "#172F57", "#2563EB"];
 
     function App() {
-      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      const t = TWEAK_DEFAULTS;
 
       const scrollTo = id => {
         const el = document.getElementById(id);
@@ -135,28 +134,6 @@
           <Faq />
           <FinalCTA onCTA={() => scrollTo("inscricao")} />
           <Footer />
-
-          <TweaksPanel>
-            <TweakSection label="Copy" />
-            <TweakSelect
-              label="Headline"
-              value={t.headline}
-              options={HEADLINE_OPTIONS}
-              onChange={v => setTweak("headline", v)}
-            />
-            <TweakText
-              label="Subheadline"
-              value={t.subheadline}
-              onChange={v => setTweak("subheadline", v)}
-            />
-            <TweakSection label="Cores" />
-            <TweakColor
-              label="Cor de destaque"
-              value={t.accentColor}
-              options={ACCENT_OPTIONS}
-              onChange={v => setTweak("accentColor", v)}
-            />
-          </TweaksPanel>
         </div>
       );
     }
