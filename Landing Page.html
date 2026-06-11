@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webinar Ramper · Máquina de Prospecção B2B Previsível</title>
+  <meta name="description" content="Webinar gratuito: como criar uma máquina de prospecção B2B previsível com dados, automação e IA. Inscreva-se agora.">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--neutral-900);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, p { text-wrap: pretty; margin: 0; }
+    a { color: inherit; }
+    button { font-family: inherit; }
+    input, select { font-family: inherit; }
+
+    /* ---- Hero float animation ---- */
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-10px); }
+    }
+    /* ---- Live dot pulse ---- */
+    @keyframes pulseLive {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(224,30,90,0.22); }
+      50%       { box-shadow: 0 0 0 8px rgba(224,30,90,0.06); }
+    }
+
+    /* ---- Responsive layout overrides ---- */
+    @media (max-width: 960px) {
+      .hero-grid  { grid-template-columns: 1fr !important; padding: 60px 24px 64px !important; }
+      .hero-right { display: none !important; }
+      .two-col    { grid-template-columns: 1fr !important; gap: 40px !important; }
+    }
+    @media (max-width: 800px) {
+      .three-col  { grid-template-columns: 1fr 1fr !important; }
+      .pain-grid  { grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 560px) {
+      .three-col  { grid-template-columns: 1fr !important; }
+      .pain-grid  { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 800px) {
+      .pain-grid  { row-gap: 36px !important; }
+      .pain-cell  { border-left: none !important; padding: 0 !important; }
+    }
+    @media (max-width: 640px) {
+      .hdr-date     { display: none !important; }
+      .h2-br        { display: none !important; }
+      .hero-divider { display: none !important; }
+      .hero-info    { flex-direction: column !important; gap: 14px !important; }
+      .trail-wrap   { padding-left: 54px !important; }
+      .trail-line   { left: 18px !important; }
+      .trail-node   { left: -54px !important; width: 38px !important; height: 38px !important; }
+      .trail-finish { left: 0 !important; width: 38px !important; height: 38px !important; }
+    }
+  </style>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+    integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+    integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+    integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+    crossorigin="anonymous"></script>
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Tweaks panel -->
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+</head>
+<body style="background-color: rgb(255, 255, 255)">
+  <div id="root"></div>
+
+  <!-- Load shared primitives first -->
+  <script type="text/babel" src="lp/components.jsx"></script>
+  <!-- Header -->
+  <script type="text/babel" src="lp/Header.jsx"></script>
+  <!-- Sections -->
+  <script type="text/babel" src="lp/Hero.jsx"></script>
+  <script type="text/babel" src="lp/SectionsTop.jsx"></script>
+  <script type="text/babel" src="lp/SectionsBottom.jsx"></script>
+  <script type="text/babel" src="lp/FormSection.jsx"></script>
+  <script type="text/babel" src="lp/Faq.jsx"></script>
+  <script type="text/babel" src="lp/Footer.jsx"></script>
+
+  <!-- App root -->
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "headline": "Como criar uma operação de prospecção B2B mais previsível com dados, automação e IA",
+      "subheadline": "Aprenda como estruturar uma operação comercial mais inteligente, reduzir tarefas manuais e priorizar os leads certos no momento certo da abordagem.",
+      "accentColor": "#30C878"
+    }/*EDITMODE-END*/;
+
+    const HEADLINE_OPTIONS = [
+      "Como criar uma operação de prospecção B2B mais previsível com dados, automação e IA",
+      "Como criar uma máquina de prospecção B2B previsível com dados, automação e IA",
+      "Como estruturar uma operação comercial B2B previsível com automação e IA",
+    ];
+
+    const ACCENT_OPTIONS = ["#30C878", "#1FA463", "#172F57", "#2563EB"];
+
+    function App() {
+      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+      const scrollTo = id => {
+        const el = document.getElementById(id);
+        if (el) window.scrollTo({ top: el.offsetTop - 72, behavior: "smooth" });
+      };
+
+      return (
+        <div>
+          <Header onCTA={() => scrollTo("inscricao")} />
+          <Hero
+            onCTA={() => scrollTo("inscricao")}
+            onLearn={() => scrollTo("aprender")}
+            headline={t.headline}
+            subheadline={t.subheadline}
+            accentColor={t.accentColor}
+          />
+          <SectionPain />
+          <SectionTransformation />
+          <SectionLearning />
+          <SectionForWho />
+          <SectionAuthority />
+          <RegistrationForm id="inscricao" />
+          <Faq />
+          <FinalCTA onCTA={() => scrollTo("inscricao")} />
+          <Footer />
+
+          <TweaksPanel>
+            <TweakSection label="Copy" />
+            <TweakSelect
+              label="Headline"
+              value={t.headline}
+              options={HEADLINE_OPTIONS}
+              onChange={v => setTweak("headline", v)}
+            />
+            <TweakText
+              label="Subheadline"
+              value={t.subheadline}
+              onChange={v => setTweak("subheadline", v)}
+            />
+            <TweakSection label="Cores" />
+            <TweakColor
+              label="Cor de destaque"
+              value={t.accentColor}
+              options={ACCENT_OPTIONS}
+              onChange={v => setTweak("accentColor", v)}
+            />
+          </TweaksPanel>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+    // Refresh Lucide icons after React paints
+    setTimeout(() => window.lucide && window.lucide.createIcons(), 600);
+  </script>
+</body>
+</html>

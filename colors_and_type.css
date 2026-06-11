@@ -1,0 +1,107 @@
+/* ============================================================
+   RAMPER DESIGN SYSTEM — Colors & Type tokens
+   Source: "Ramper · Case Portfólio · Landing Page" Figma (DS frame)
+   Context: SaaS B2B — marketing + sales, prospecting, CRM,
+   automation, conversion. Tuned for a webinar landing page (LP).
+   Font: Inter (entire system). Loaded from Google Fonts below.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---- Brand ---------------------------------------------- */
+  --brand-green:        #30C878; /* CTA principal, highlights        */
+  --brand-green-dark:   #1FA463; /* hover, ícones, texto sobre claro */
+  --brand-green-mid:    #2CBE86; /* gradiente / variação             */
+  --brand-navy:         #172F57; /* hero e seções premium            */
+  --brand-navy-dark:    #10223F; /* fundos escuros                   */
+  --brand-pink:         #E01E5A; /* acento secundário, "ao vivo"     */
+  --brand-pink-bright:  #EC316C; /* variação realçada                */
+
+  /* ---- Neutrals ------------------------------------------- */
+  --neutral-0:    #FFFFFF; /* superfícies / cards          */
+  --neutral-50:   #F7F9FC; /* background claro             */
+  --neutral-100:  #ECF3FA; /* fills sutis                  */
+  --neutral-300:  #D8E0EA; /* bordas                       */
+  --neutral-500:  #5D6B7A; /* texto secundário             */
+  --neutral-900:  #101828; /* texto principal              */
+
+  /* ---- Soft tints (badges / pílulas) ---------------------- */
+  --tint-green:   #E9FAF0; /* badge verde claro            */
+  --tint-blue:    #EDF3FA; /* badge azul/navy claro        */
+  --tint-pink:    #FCE8F0; /* badge rosa claro             */
+
+  /* ---- Semantic ------------------------------------------- */
+  --bg:            var(--neutral-0);
+  --bg-subtle:     var(--neutral-50);
+  --bg-hero:       var(--brand-navy);
+  --fg:            var(--neutral-900);
+  --fg-muted:      var(--neutral-500);
+  --fg-on-dark:    #FFFFFF;
+  --fg-on-dark-muted: rgba(255,255,255,0.72);
+  --border:        var(--neutral-300);
+  --border-strong: #C3CEDC;
+  --accent:        var(--brand-green);
+  --accent-press:  var(--brand-green-dark);
+  --danger:        var(--brand-pink);
+  --positive:      var(--brand-green-dark);
+  --focus-ring:    rgba(48,200,120,0.35);
+
+  /* ---- Typography ----------------------------------------- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Type scale (size / line-height) — see colors_and_type spec */
+  --display-lg-size: 64px;  --display-lg-lh: 1.05; /* Hero principal   */
+  --h1-size: 48px;          --h1-lh: 1.1;          /* Páginas internas */
+  --h2-size: 40px;          --h2-lh: 1.15;         /* Títulos de seção */
+  --h3-size: 28px;          --h3-lh: 1.2;          /* Cards grandes    */
+  --body-lg-size: 20px;     --body-lg-lh: 1.5;     /* Subheadline      */
+  --body-md-size: 16px;     --body-md-lh: 1.6;     /* Texto padrão     */
+  --body-sm-size: 14px;     --body-sm-lh: 1.5;     /* Labels           */
+  --caption-size: 12px;     --caption-lh: 1.4;     /* Microcopy        */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+  --weight-bold:    700;
+  --weight-extra:   800;
+
+  /* ---- Radii ---------------------------------------------- */
+  --radius-xs: 8px;    /* inputs, FAQ rows            */
+  --radius-sm: 12px;   /* small cards, metric rows    */
+  --radius-md: 16px;   /* cards                       */
+  --radius-lg: 20px;   /* feature cards               */
+  --radius-xl: 28px;   /* large panels / hero card    */
+  --radius-pill: 999px;/* buttons, badges, chips      */
+
+  /* ---- Spacing (4px base) --------------------------------- */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 20px;  --space-6: 24px;  --space-8: 32px;  --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  /* ---- Elevation ------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(16,24,40,0.05);
+  --shadow-sm: 0 2px 8px rgba(16,24,40,0.06);
+  --shadow-md: 0 8px 24px rgba(16,24,40,0.08);
+  --shadow-lg: 0 20px 48px rgba(16,24,40,0.12);
+  --shadow-green: 0 12px 28px rgba(48,200,120,0.28); /* CTA glow */
+
+  /* ---- Motion --------------------------------------------- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+}
+
+/* ============================================================
+   Semantic text styles — apply directly to elements
+   ============================================================ */
+.ds-display-lg { font-family: var(--font-sans); font-weight: 800; font-size: var(--display-lg-size); line-height: var(--display-lg-lh); letter-spacing: -0.02em; color: var(--fg); }
+.ds-h1 { font-family: var(--font-sans); font-weight: 700; font-size: var(--h1-size); line-height: var(--h1-lh); letter-spacing: -0.02em; color: var(--fg); }
+.ds-h2 { font-family: var(--font-sans); font-weight: 700; font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: -0.015em; color: var(--fg); }
+.ds-h3 { font-family: var(--font-sans); font-weight: 700; font-size: var(--h3-size); line-height: var(--h3-lh); letter-spacing: -0.01em; color: var(--fg); }
+.ds-body-lg { font-family: var(--font-sans); font-weight: 400; font-size: var(--body-lg-size); line-height: var(--body-lg-lh); color: var(--fg-muted); }
+.ds-body-md { font-family: var(--font-sans); font-weight: 400; font-size: var(--body-md-size); line-height: var(--body-md-lh); color: var(--fg-muted); }
+.ds-body-sm { font-family: var(--font-sans); font-weight: 400; font-size: var(--body-sm-size); line-height: var(--body-sm-lh); color: var(--fg-muted); }
+.ds-caption { font-family: var(--font-sans); font-weight: 400; font-size: var(--caption-size); line-height: var(--caption-lh); color: var(--fg-muted); }
+.ds-eyebrow { font-family: var(--font-sans); font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: 0.01em; color: var(--brand-green-dark); }
